@@ -22,7 +22,7 @@ WIP
 
 Follow these steps to create a new project based on NadekoBot. 
 
-***NOTE: This is only if you want to create a new GitHub repository to replace this current one.***
+***NOTE: This is only if you want to create a new GitHub repository to replace this current one. Skip down to [Local Machine Set-Up](#local-machine-set-up) if you want to start developing on this repository.***
 
 1. On GitHub, click the **Fork** button at the top of the NadekoBot page https://github.com/Kwoth/NadekoBot
 2. On the settings page for your new NadekoBot Fork, rename the fork to `LinBot`
