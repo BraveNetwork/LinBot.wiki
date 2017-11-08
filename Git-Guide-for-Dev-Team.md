@@ -35,21 +35,21 @@ Set up a new remote for Kwoth's NadekoBot (because `origin` refers to our LinBot
 6. In GitBash, navigate into the LinBot folder `cd LinBot`
 7. Create a new remote. `git remote add nadeko https://github.com/Kwoth/NadekoBot.git` We'll call it `nadeko`, but StackOverflow answers will likely call it `upstream`
 8. Check to see that it worked with `git remote show nadeko`
-8. Load all of the NadekoBot project to complete the nadeko remote settings `git fetch nadeko`
-9. Check how the nadeko remote is configured with `git remote show nadeko`
+9. Load all of the NadekoBot project to complete the nadeko remote settings `git fetch nadeko`
+10. Check how the nadeko remote is configured with `git remote show nadeko`
 
 ### Set Up Master Branch
 
 If you don't want to work off of the latest NadekoBot code, follow these next steps for setting the LinBot **master** branch to sync with a specific NadekoBot release/tag/branch
 
-10. View a list of available branches (for all remotes) `git branch -a`
-11. View a list of available tags (for our LinBot) `git tag`
-12. Switch to a specific branch/tag/release in NadekoBot `git checkout tags/1.8.4` or `git checkout nadeko/1.9`
-13. Create a new branch copied from the current branch. `git checkout -b master`
-14. Push the master branch to the upstream LinBot on GitHub `git push origin master`
-15. On GitHub, go to LinBot's settings/branches and change the default branch to `master`
-16. On GitHub, go to LinBot's code/branches and delete all branches except for `master`.
-17. In GitBash, fetch all changes and prune old branches `git fetch origin --prune`
+11. View a list of available branches (for all remotes) `git branch -a`
+12. View a list of available tags (for our LinBot) `git tag`
+13. Switch to a specific branch/tag/release in NadekoBot `git checkout tags/1.8.4` or `git checkout nadeko/1.9`
+14. Create a new branch copied from the current branch. `git checkout -b master`
+15. Push the master branch to the upstream LinBot on GitHub `git push origin master`
+16. On GitHub, go to LinBot's settings/branches and change the default branch to `master`
+17. On GitHub, go to LinBot's code/branches and delete all branches except for `master`.
+18. In GitBash, fetch all changes and prune old branches `git fetch origin --prune`
 
 ### Additional Changes
 
@@ -98,9 +98,9 @@ git push origin master
 
 The master branch will be the only branch that should matter to the live LinBot on AWS. As such, we should only push stable releases to it. For development, we should push our changes to temporary branches and create [Pull Requests on GitHub](https://github.com/NetworkFrontier/LinBot/pulls) to merge the temporary branches with our designated development branch, `develop`
 
-18. In GitBash, create a new `develop` branch `git checkout -b develop`
-19. Push the develop branch to GitHub `git push origin develop`
-20. In GitHub, go to LinBot's settings/branches and set up protection for `master` and `develop` as you see fit. For example, the `develop` branch should require pull request reviews, and `master` branch should be restricted so that only experienced people can push to it.
+19. In GitBash, create a new `develop` branch `git checkout -b develop`
+20. Push the develop branch to GitHub `git push origin develop`
+21. In GitHub, go to LinBot's settings/branches and set up protection for `master` and `develop` as you see fit. For example, the `develop` branch should require pull request reviews, and `master` branch should be restricted so that only experienced people can push to it.
 
 ## Local Machine Set-Up
 
@@ -138,7 +138,7 @@ Some files will most likely require attention due to our initial project set up:
 WIP
 
 ### Remote
-A reference to an external repository. By default, `origin` denotes the project source (git@github.com:{USERNAME}/MyProject.git). You can create many remotes pointing to various other projects, and use their name to specify which one you want to push/fetch/pull:
+A reference to an external repository. By default, `origin` denotes the project source `git@github.com:{USERNAME}/MyProject.git`. You can create many remotes pointing to various other projects, and use their name to specify which one you want to push/fetch/pull:
 
 ```
 # Fetch changes from a specific remote
