@@ -125,15 +125,64 @@ TBD
 
 ## Updating NadekoBot
 
-TBD
+The process for updating is as follows:
 
-### Special Files
+1. Clean up your current branch so that you have no unstaged or uncommitted changes, and so it is up-to-date with the origin branch. Use `git status` to check the status of your branch, and `git fetch origin my-branch` to receive any changes made to `my-branch` from `origin/my-branch`.
+2. Fetch the desired upstream branch from the remote nadeko with `git fetch nadeko 1.9` replacing 1.9 with the branch name or "tags/{tag}" of the release you wish to update to.
+3. If you don't expect a lot of changes in this update, you can now perform a `git diff my-branch nadeko/1.9` to review any differences between your branch and the update. Keep in mind that this can get very verbose.
+4. Attempt a merge. You can do this in your current branch or in a temporary branch (`git checkout -b temp-my-branch`) if you aren't ready to merge yet. See [Attempt to Merge](#attempt-to-merge)
+5. If merge fails with conflicts, you can handle the conflicts manually (see [Potential Conflicts](#potential-conflicts) for examples), or abort with `git merge --abort`
+6. If proceeding with the merge, add and commit your fixes for the conflicts if any exist. Don't forget to try running a test bot to ensure that it works as expected.
+7. Assuming no one else has modified your current branch since we began the merge, push your branch `git push origin my-branch`
+8. On GitHub, create a pull request for pulling `my-branch` into `develop`. A reviewer will approve it, complete the pull request, and pull into the `master` branch when ready.
+9. Once the `master` branch has pulled the updates, login to your bot-hosting server (like VPS) and stop the bot.
+10. On the bot-hosting server, pull the `master` branch `git pull origin master`
+11. Restart the bot. 
+
+### Attempt to Merge
+
+If you just want do a test run of a merge, you can create a temporary branch like this:
+
+```
+# (Assuming you are on the branch that need updating)
+# Switch to a new copy of your current branch
+git checkout -b my-branch-test
+# Attempt merge with nadeko/1.9 or whatever remote branch/tag you desire
+git merge nadeko/1.9
+# Take some time to assess the changes
+git status
+gitk
+# When done probing the effects of the merge, return to your initial branch (you may be prompted to add/remove some changes before checking out)
+git checkout my-branch
+# If done with the test branch, delete it
+git branch -d my-branch-test
+```
+
+If you are ready to attempt a merge on your current branch, do the following:
+
+```
+# (Assuming you are on the branch that need updating)
+# Attempt to merge
+# The optional part, "| grep CONFLICT", will report to us only the conflicting files if there are merge conflicts
+git merge nadeko/1.9 --no-ff --no-commit | grep CONFLICT
+# For more information, you can check the status
+git status
+# For more information, you can also view a visual representation of the branch
+gitk
+# If this is not what you wanted, abort
+git merge --abort
+# Else, (In a file editor) Make your changes to the conflicting files as necessary
+# Finally commit your changes and the merge
+git commit -m "Merged nadeko/1.9 into my-branch"
+```
+
+### Potential Conflicts
 
 Some files will most likely require attention due to our initial project set up:
 
 - **credentials.json** This should persist with your changes since it is gitignored and because we *should* have fixed the erroneous `git add -f credentials.json` from Kwoth's NadekoBot repo.
-- **docs** This may cause a conflict. You will need to remove any incoming docs files from Kwoth's update if you wish to have your own documentation.
-- **README** This will cause a conflict. Remove Kwoth's changes because it is irrelevant to our project. Keep our changes.
+- **docs** This may cause a conflict. You will need to remove any incoming docs files from Kwoth's update if you wish to have your own documentation. `git rm -r docs`
+- **README** This may cause a conflict. Remove Kwoth's changes because it is irrelevant to our project. Keep our changes. 
 
 ## Terminology
 
