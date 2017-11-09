@@ -20,8 +20,8 @@ If you are not yet familiar with `git`, please take 15 minutes to try out this s
         - [Docker](https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker)
         - [gitignore](https://marketplace.visualstudio.com/items?itemName=codezombiech.gitignore)
         - [Powershell](https://marketplace.visualstudio.com/items?itemName=ms-vscode.PowerShell)
-    - Make sure you have installed the [.NET Core version](https://github.com/dotnet/cli/releases) that matches your current global.json version. You may need to create an environment variable `MSBuildSDKsPath` and set it to the appropriate path
-       - On Windows
+    - Make sure you have installed the [.NET Core version](https://github.com/dotnet/cli/releases) that matches your current `global.json` version. You may need to create an environment variable `MSBuildSDKsPath` and set it to the appropriate path.
+       - On Windows:
            - Navigate to `Control Panel\System and Security\System` > `Advanced System Settings` > `Environment Variables`
            - Add a `New` variable named `MSBuildSDKsPath`
            - Set the variable value to `C:\Program Files\dotnet\sdk\1.1.4-servicing-005176\Sdks` or whatever your path may be
