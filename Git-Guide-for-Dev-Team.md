@@ -19,8 +19,8 @@ If you are not yet familiar with `git`, please take 15 minutes to try out this s
         - [C# and .NET for VS Code](https://code.visualstudio.com/docs/other/dotnet)
         - [Docker](https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker)
         - [gitignore](https://marketplace.visualstudio.com/items?itemName=codezombiech.gitignore)
-        - (optional) [Git Lens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
-        - (optional) [Git History](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory)
+        - (optional) [Git Lens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) for file comparisons and inline blame history (who did what in a file)
+        - (optional) [Git History](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory) for a visual log of all branches and commits
         - [Powershell](https://marketplace.visualstudio.com/items?itemName=ms-vscode.PowerShell)
     - Make sure you have installed the [.NET Core version](https://github.com/dotnet/cli/releases) that matches your current `global.json` version. You may need to create an environment variable `MSBuildSDKsPath` and set it to the appropriate path.
        - On Windows:
