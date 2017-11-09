@@ -116,16 +116,45 @@ The master branch will be the only branch that should matter to the live LinBot 
 
 Follow these steps for each machine that needs access to the LinBot Repo.
 
+### Clone the LinBot Repo
+
+#### Using GitBash
+
 1. In your local filesystem, open a new GitBash instance
 2. In GitBash, navigate to your desired parent folder (like "Projects") `cd Documents/Projects`
 3. Clone your LinBot repo `git clone https://github.com/{USERNAME_OR_ORGANIZATION}/LinBot.git`
-4. Copy over any special config files for your bot. These are ignored by git for your protection, so any changes made to config files will need to be manually updated on each machine.
+
+#### Using VS Code
+
+1. Start up Visual Studio Code and on the welcome tab, click `Clone Git repository...`
+2. Type your repo url, like `https://github.com/{USERNAME_OR_ORGANZATION}/LinBot.git` and press ENTER/RETURN
+3. Type a parent directory such as `C:\Users\{USERNAME}\Documents\GitProjects\` and press ENTER/RETURN
+4. Wait for the clone to finish. When prompted, click `Open Repository`
+5. Wait for the project to finish loading its necessary C# dependencies.
+6. You may be asked to perform a package restore. Click `Restore`. If it fails, you may need to verify that your  environment variable `MSBuildSDKsPath` is set to the correct .NET Core version's SDK path. See [Requirements](#requirements). You may need to restart VS Code for the environment variable to be loaded.
+7. When all package dependencies have been successfully loaded (see your Output panel), you are ready to start working with the project code.
+
+#### Configure Local Repo
+
+In your local filesystem, copy over any special config files for your bot. These are ignored by git for your protection, so any changes made to config files will need to be manually updated on each machine.
+
+### Make A Personal Branch
 
 If the local machine will be used for developing new features, create your own personal development branch
 
-5. Switch to development branch `git checkout develop`
-6. Create personal branch `git checkout -b dev-{USERNAME}`
-7. Start developing stuff!
+#### Using GitBash
+
+1. Switch to development branch `git checkout develop`
+2. Create personal branch `git checkout -b dev-{USERNAME}`
+3. Start developing stuff!
+
+#### Using VS Code
+
+1. Click on the bottom left corner where there is a branch symbol (Y) followed by the branch name (likely `master`)
+2. Scroll down and click on `origin/develop`
+3. Again, click on the bottom left corner, `develop`, but when the list loads this time, click `+ Create new branch`
+4. Type your branch name, such as `dev-{USERNAME}`, and press ENTER/RETURN
+5. Start developing stuff!
 
 ## Proper Workflow
 
