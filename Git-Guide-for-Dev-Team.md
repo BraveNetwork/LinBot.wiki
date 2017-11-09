@@ -1,5 +1,7 @@
 # Git Guide for LinBot Dev Team
 
+If you are not yet familiar with `git`, please take 15 minutes to try out this short [Git Tutorial](https://try.github.io/levels/1/challenges/1).
+
 - [Requirements](#requirements)
 - [Initial Project Set-Up](#initial-project-set-up)
 - [Local Machine Set-Up](#local-machine-set-up)
@@ -9,14 +11,21 @@
 
 ## Requirements
 
-WIP
-
-- Git (download and install git bundled with GitBash)
-- Visual Studio Code (download and install)
-    - Install C# plugins
-    - Make sure you have .NET Core version that matches global.json version
-    - Install C# plugins
-    - Reload Visual Studio Code (VSCode)
+- [Git](https://git-scm.com/downloads) (bundled with the command-line interface, GitBash)
+- Optionally, there are several [graphic interfaces](https://git-scm.com/downloads/guis) available for working with `git`
+- [Visual Studio Code](https://code.visualstudio.com/) (lightweight code-editor by Microsoft, with built-in `git` commands)
+    - Change user settings to disable telemetry (File>Preferences>Settings and add `"telemetry.enableTelemetry": false,`)
+    - Install some plugins (you will need to reload VS Code after installing plugins)
+        - [C# and .NET for VS Code](https://code.visualstudio.com/docs/other/dotnet)
+        - [Docker](https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker)
+        - [gitignore](https://marketplace.visualstudio.com/items?itemName=codezombiech.gitignore)
+        - [Powershell](https://marketplace.visualstudio.com/items?itemName=ms-vscode.PowerShell)
+    - Make sure you have installed the [.NET Core version](https://github.com/dotnet/cli/releases) that matches your current global.json version
+        - You may need to create an environment variable `MSBuildSDKsPath` and set it to the appropriate path
+           - On Windows
+               - Navigate to `Control Panel\System and Security\System` > `Advanced System Settings` > `Environment Variables`
+               - Add a `New` variable named `MSBuildSDKsPath`
+               - Set the variable value to `C:\Program Files\dotnet\sdk\1.1.4-servicing-005176\Sdks` or whatever your path may be
 
 ## Initial Project Set-Up
 
@@ -185,8 +194,7 @@ Some files will most likely require attention due to our initial project set up:
 - **README** This may cause a conflict. Remove Kwoth's changes because it is irrelevant to our project. Keep our changes. 
 
 ## Terminology
-
-WIP
+More definitions will be added here over time.  For full specs, see the [official git documentation](https://git-scm.com/doc).
 
 ### Remote
 A reference to an external repository. By default, `origin` denotes the project source `git@github.com:{USERNAME}/MyProject.git`. You can create many remotes pointing to various other projects, and use their name to specify which one you want to push/fetch/pull:
