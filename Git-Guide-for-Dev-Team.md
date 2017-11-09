@@ -19,6 +19,8 @@ If you are not yet familiar with `git`, please take 15 minutes to try out this s
         - [C# and .NET for VS Code](https://code.visualstudio.com/docs/other/dotnet)
         - [Docker](https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker)
         - [gitignore](https://marketplace.visualstudio.com/items?itemName=codezombiech.gitignore)
+        - (optional) [Git Lens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
+        - (optional) [Git History](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory)
         - [Powershell](https://marketplace.visualstudio.com/items?itemName=ms-vscode.PowerShell)
     - Make sure you have installed the [.NET Core version](https://github.com/dotnet/cli/releases) that matches your current `global.json` version. You may need to create an environment variable `MSBuildSDKsPath` and set it to the appropriate path.
        - On Windows:
@@ -223,6 +225,8 @@ Some files will most likely require attention due to our initial project set up:
 
 ## Terminology
 More definitions will be added here over time.  For full specs, see the [official git documentation](https://git-scm.com/doc).
+
+For quick reference, check out this [Cheat Sheet](https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf)
 
 ### Remote
 A reference to an external repository. By default, `origin` denotes the project source `git@github.com:{USERNAME}/MyProject.git`. You can create many remotes pointing to various other projects, and use their name to specify which one you want to push/fetch/pull:
