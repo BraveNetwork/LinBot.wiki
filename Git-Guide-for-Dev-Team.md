@@ -140,6 +140,10 @@ Follow these steps for each machine that needs access to the LinBot Repo.
 
 In your local filesystem, copy over any special config files for your bot. These are ignored by git for your protection, so any changes made to config files will need to be manually updated on each machine.
 
+#### A Note About VS Code
+
+If you try to run LinBot from within VS Code, using the terminal panel with `dotnet run -c Release --project path/to/NadekoBot.csproj", you may get an error that says `BotCredentials | credentials.json is missing` even if the file is right where it's supposed to be.  To get around this, use a separate shell (GitBash works) to run the bot via `dotnet`.
+
 ### Make A Personal Branch
 
 If the local machine will be used for developing new features, create your own personal development branch
