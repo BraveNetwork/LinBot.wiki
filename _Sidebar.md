@@ -1,6 +1,6 @@
-# Dev Team Docs
+## Dev Team Docs
 * [Git Guide](Git-Guide-for-Dev-Team)
 
 ## Database Guides
-* [EFC Tutorial](Database-Tutorial)
-* [Changes in LinBot](Database-Changes-in-LinBot)
+* [DB Tutorial with EFC](Database-Tutorial)
+* [LinBot DB Workflow](Database-Changes-in-LinBot)
