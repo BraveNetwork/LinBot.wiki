@@ -6,11 +6,13 @@ Some devs may be familiar with **EntityFramework 6** for ASP.NET in **Microsoft 
 
 [Learn EntityFrameworkCore](http://www.learnentityframeworkcore.com/walkthroughs/console-application) is short tutorial for building a console app with EntityFrameworkCore.
 
-### Known Issues
+When you're ready to work with LinBot, check out [Database Changes in LinBot](Database-Changes-in-LinBot)
 
-- [Adding Migrations](#adding-migrations)
-- [Updating Database](#updating-database)
-- [Running the App](#running-the-app)
+### Common Problems with the Tutorial
+
+- [Adding Migrations](#adding-migrations) `Cannot load IDesignTimeServices`
+- [Updating Database](#updating-database) `Cannot connect to Sql Server`
+- [Running the App](#running-the-app) `No such table exists!`
 
 ### Adding Migrations
 
@@ -115,7 +117,7 @@ For more on Sqlite provider for EFC, see [Limitations](https://docs.microsoft.co
 
 ### Running the App
 
-> ERROR: Table not found
+> ERROR: No such table exists!
 
 This is most likely due to an incorrect `data source` path passed to `optionsBuilder.UseSqlite` or `optionsBuilder.UseSqlServer` in **EFCoreContext.cs**
 
