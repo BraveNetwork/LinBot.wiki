@@ -95,7 +95,8 @@ Change the **EFCoreContext.cs** file to `UseSqlite` instead of `UseSqlServer`:
 // Comment out SqlServer
 //optionsBuilder.UseSqlServer(@"Server=.\;Database=EFCoreDemo;Trusted_Connection=True;MultipleActiveResultSets=true");
 // Use Sqlite instead!
-optionsBuilder.UseSqlite("Data Source=EFCoreDemo.db");
+// The data source should be a path to the db file, which is generated inside the bin folder
+optionsBuilder.UseSqlite("Data Source=bin/Debug/netcoreapp2.0/EFCoreDemo.db");
 ```
 
 Restore the dependencies and try again:
@@ -106,6 +107,12 @@ dotnet ef database update
 ```
 
 For more on Sqlite provider for EFC, see [Limitations](https://docs.microsoft.com/en-us/ef/core/providers/sqlite/limitations) and [Configuring DbContext](https://docs.microsoft.com/en-us/ef/core/miscellaneous/configuring-dbcontext)
+
+#### Running the App: Table not found
+
+This is most likely due to an incorrect `data source` path passed to `optionsBuilder.UseSqlite` or `optionsBuilder.UseSqlServer`
+
+Most likely, the data source should be `bin/Debug/netcoreapp2.0/EFCoreDemo.db`
 
 ## NadekoBot Specifics
 
