@@ -22,4 +22,30 @@ TBD
 
 ## NadekoBot Specifics
 
-The main `DbContext` for NadekoBot is **NadekoContext.cs** which includes a Factory class and the `NadekoContext` class. The `NadekoContext` class includes several `DbSet` properties, but only 22 (out of 67) of the sqlite database tables are represented here.
+### DbContext
+
+The main `DbContext` for NadekoBot is **NadekoContext.cs** which includes a Factory class and the `NadekoContext` class. 
+
+The `NadekoContext` class includes several `DbSet` properties, but only 22 (out of 65) of the sqlite database tables *appear* to be represented here. See [Models](#models) for an explanation.
+
+### Models
+
+There are 38 model files for NadekoBot, not fully spanning the set of database tables, and not all directly linked to a table.  Some of these model files define several classes, so they represent multiple tables in the database.
+
+For example, the **BotConfig.cs** file contains class definitions for the following table models:
+
+- BotConfig
+- PlayingStatus
+- RaceAnimal
+- BlacklistItem
+- EightBallResponse
+- StartupCommand
+- BlockedCmdOrMdl
+- BlacklistType (an enum used by the BlacklistItem table)
+
+Meanwhile, the **DbEntity.cs** file does not represent any table in the database, but acts as a parent class with two fields passed down to all other models:
+
+- Id (int)
+- DateAdded (DateTime? = DateTime.UtcNow)
+
+### Migrations
