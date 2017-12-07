@@ -172,8 +172,8 @@ It's a good idea to give appropriately descriptive names to your migrations. Som
     2. Each model class should declare its columns as fields
     3. If the model should be related to a collection of another model, add a field of type Collection<OtherModel> (where Collection is a List, HashSet, etc)
 4. If you have any constraints for a field, add an [ConstraintAttribute(ConstraintValue)] above the field declaration
-3. Create a new migration called CreateMyModel: `dotnet ef migrations add CreateMyModel`
-    1. Review the newly added **CreateMyModel.cs** and **CreateMyModel.Designer.cs** files to ensure this migration will do what you expect
+3. Create a new migration called Create_MyModel: `dotnet ef migrations add Create_MyModel`
+    1. Review the newly added **Create_MyModel.cs** and **Create_MyModel.Designer.cs** files to ensure this migration will do what you expect
 4. Update your local database `dotnet ef database update`
 
 (WIP)
@@ -191,16 +191,16 @@ It's a good idea to give appropriately descriptive names to your migrations. Som
 You can downgrade the database to a specific Migration from its past. Specify which Migration you want to work off of, and the EF CLI will call the `Down()` function of each Migration that followed your target Migration.
 
 For example, suppose the following is our migration history:
-- CreateTemporary (Last, default)
-- CreateMistake
-- LimitTableFieldLength
-- RemoveTableField
-- CreateInitial (First)
+- Create_Temporary (Last, default)
+- Create_Mistake
+- Limit_Table_Field_Length
+- Delete_Table_Field
+- Create_Initial (First)
 - 0 (revert all migrations)
 
-Running `dotnet ef database update LimitTableFieldLength` will do the following:
+Running `dotnet ef database update Limit_Table_Field_Length` will do the following:
 
-1. Call CreateTemporary.Down()
-2. Call CreateMistake.Down()
+1. Call Create_Temporary.Down()
+2. Call Create_Mistake.Down()
 
-This should revert the database to the structure it had before `CreateMistake.Up()` was ever called (but this may not revert all data, just the structure).
+This should revert the database to the structure it had before `Create_Mistake.Up()` was ever called (but this may not revert all data, just the structure).
