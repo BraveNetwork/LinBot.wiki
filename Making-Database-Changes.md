@@ -12,9 +12,7 @@ Some devs may be familiar with EntityFramework 6 for ASP.NET in Microsoft Visual
 
 ### Known Issues
 
-If you get this error
-
-> Could not load type 'Microsoft.EntityFrameworkCore.Infrastructure.IDesignTimeServices'
+#### Migrations Add: Could not load type 'Microsoft.EntityFrameworkCore.Infrastructure.IDesignTimeServices'
 
 Make sure to also install the following:
 
@@ -25,7 +23,7 @@ dotnet add package Microsoft.EntityFrameworkCore.SqlServer.Design
 
 Your **EFCoreDemo.csproj** should look like this:
 
-```
+```csproj
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
@@ -46,6 +44,68 @@ Your **EFCoreDemo.csproj** should look like this:
 
 </Project>
 ```
+
+Restore the dependencies and try again:
+
+```
+dotnet restore
+dotnet ef migrations add CreateDatabase
+```
+
+#### Database Update: Cannot Connect to Sql Server
+
+You most likely don't have a working SQL server on your machine.  Since NadekoBot uses Sqlite anyway, let's use that instead!
+
+Install the Sqlite providers
+
+```
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite.Design
+```
+
+Your **EFCoreDemo.csproj** should look like this:
+
+```csproj
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="2.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="2.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Design" Version="1.1.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="2.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.Design" Version="1.1.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="1.1.0-msbuild3-final" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <DotNetCliToolReference Include="Microsoft.EntityFrameworkCore.Tools.DotNet" Version="1.0.0-msbuild3-final" />
+  </ItemGroup>
+
+</Project>
+```
+
+Change the **EFCoreContext.cs** file to `UseSqlite` instead of `UseSqlServer`:
+
+```cs
+// Comment out SqlServer
+//optionsBuilder.UseSqlServer(@"Server=.\;Database=EFCoreDemo;Trusted_Connection=True;MultipleActiveResultSets=true");
+// Use Sqlite instead!
+optionsBuilder.UseSqlite("Data Source=EFCoreDemo.db");
+```
+
+Restore the dependencies and try again:
+
+```
+dotnet restore
+dotnet ef database update
+```
+
+For more on Sqlite provider for EFC, see [Limitations](https://docs.microsoft.com/en-us/ef/core/providers/sqlite/limitations) and [Configuring DbContext](https://docs.microsoft.com/en-us/ef/core/miscellaneous/configuring-dbcontext)
 
 ## NadekoBot Specifics
 
