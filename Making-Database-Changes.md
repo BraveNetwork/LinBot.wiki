@@ -1,10 +1,6 @@
-The NadekoBot project uses the EntityFrameworkCore (EFC) package to automate much of the database creation and versioning.
+The NadekoBot project uses the **EntityFrameworkCore (EFC)** package to automate much of the database creation and versioning.
 
-Some devs may be familiar with EntityFramework 6 for ASP.NET in Microsoft Visual Studio, but EntityFrameworkCore is a bit different for Visual Studio Code.
-
-- [Tutorial](#tutorial)
-- [NadekoBot Specifics](#nadekobot-specifics)
-- [CLI Reference](http://www.learnentityframeworkcore.com/migrations/commands/cli-commands) list of EFC commands for use in a terminal/command-prompt
+Some devs may be familiar with **EntityFramework 6** for ASP.NET in **Microsoft Visual Studio**, but **EntityFrameworkCore** is a bit different for **Visual Studio Code**.
 
 ## Tutorial
 
@@ -12,16 +8,22 @@ Some devs may be familiar with EntityFramework 6 for ASP.NET in Microsoft Visual
 
 ### Known Issues
 
-#### Migrations Add: Could not load type 'Microsoft.EntityFrameworkCore.Infrastructure.IDesignTimeServices'
+- [Adding Migrations](#adding-migrations)
+- [Updating Database](#updating-database)
+- [Running the App](#running-the-app)
 
-Make sure to also install the following:
+### Adding Migrations
+
+> ERROR: Could not load type 'Microsoft.EntityFrameworkCore.Infrastructure.IDesignTimeServices'
+
+#### 1. Make sure to also install the following (in the VSCode Terminal):
 
 ```
 dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer.Design
 ```
 
-Your **EFCoreDemo.csproj** should look like this:
+#### 2. Your **EFCoreDemo.csproj** should look like this:
 
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
@@ -45,25 +47,27 @@ Your **EFCoreDemo.csproj** should look like this:
 </Project>
 ```
 
-Restore the dependencies and try again:
+#### 3. Restore the dependencies and try again (in the VSCode Terminal):
 
 ```
 dotnet restore
 dotnet ef migrations add CreateDatabase
 ```
 
-#### Database Update: Cannot Connect to Sql Server
+### Updating Database
 
-You most likely don't have a working SQL server on your machine.  Since NadekoBot uses Sqlite anyway, let's use that instead!
+> ERROR: Cannot Connect to Sql Server
 
-Install the Sqlite providers
+You most likely don't have a working SQL server on your machine. Since NadekoBot uses Sqlite anyway, let's use that instead!
+
+#### 1. Install the Sqlite providers (in the VSCode Terminal):
 
 ```
 dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 dotnet add package Microsoft.EntityFrameworkCore.Sqlite.Design
 ```
 
-Your **EFCoreDemo.csproj** should look like this:
+#### 2. Your **EFCoreDemo.csproj** should look like this:
 
 ```csproj
 <Project Sdk="Microsoft.NET.Sdk">
@@ -89,17 +93,18 @@ Your **EFCoreDemo.csproj** should look like this:
 </Project>
 ```
 
-Change the **EFCoreContext.cs** file to `UseSqlite` instead of `UseSqlServer`:
+#### 3. Change the **EFCoreContext.cs** file to `UseSqlite` instead of `UseSqlServer`:
 
 ```cs
 // Comment out SqlServer
 //optionsBuilder.UseSqlServer(@"Server=.\;Database=EFCoreDemo;Trusted_Connection=True;MultipleActiveResultSets=true");
+
 // Use Sqlite instead!
 // The data source should be a path to the db file, which is generated inside the bin folder
 optionsBuilder.UseSqlite("Data Source=bin/Debug/netcoreapp2.0/EFCoreDemo.db");
 ```
 
-Restore the dependencies and try again:
+#### 4. Restore the dependencies and try again (in the VSCode Terminal):
 
 ```
 dotnet restore
@@ -108,12 +113,10 @@ dotnet ef database update
 
 For more on Sqlite provider for EFC, see [Limitations](https://docs.microsoft.com/en-us/ef/core/providers/sqlite/limitations) and [Configuring DbContext](https://docs.microsoft.com/en-us/ef/core/miscellaneous/configuring-dbcontext)
 
-#### Running the App: Table not found
+### Running the App
 
-This is most likely due to an incorrect `data source` path passed to `optionsBuilder.UseSqlite` or `optionsBuilder.UseSqlServer`
+> ERROR: Table not found
+
+This is most likely due to an incorrect `data source` path passed to `optionsBuilder.UseSqlite` or `optionsBuilder.UseSqlServer` in **EFCoreContext.cs**
 
 Most likely, the data source should be `bin/Debug/netcoreapp2.0/EFCoreDemo.db`
-
-## NadekoBot Specifics
-
-The main `DbContext` for NadekoBot is **NadekoContext.cs** which includes a Factory class and the `NadekoContext` class. The `NadekoContext` class includes several `DbSet` properties, but only 22 (out of 67) of the sqlite database tables are represented here.
