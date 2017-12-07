@@ -2,8 +2,18 @@
 
 - [Learn EntityFrameworkCore](#learn-entityframeworkcore) do the tutorial first please
 - [Code-First Approach](#code-first-approach) why you can't just create tables willy-nilly
+    - [DbContext](#dbcontext)
+    - [Models](#models)
+    - [Enums](#enums)
+    - [Migrations](#migrations)
 - [NadekoBot Specifics](#nadekobot-specifics) what is different with NadekoBot
+    - [NadekoBot DbContext](#nadekobot-dbcontext)
+    - [NadekoBot Models](#nadekobot-models)
+    - [NadekoBot Migrations](#nadekobot-migrations)
 - [Workflow](#workflow) general process of working with EFC Code-First in NadekoBot
+    - [Creating a New Model](#creating-a-new-model)
+    - [Modifying an Existing Model](#modifying-an-existing-model)
+    - [Reverting a Migration](#reverting-a-migration)
 - [CLI Reference](http://www.learnentityframeworkcore.com/migrations/commands/cli-commands) list of EFC commands for use in a terminal/command-prompt
 
 ## Learn EntityFrameworkCore
@@ -155,8 +165,7 @@ It's a good idea to give appropriately descriptive names to your migrations. Som
 
 ## Workflow
 
-### New Models
-
+### Creating a New Model
 1. Create a new file, **MyModel.cs** in `NadekoBot.Core/Services/Database/Models`
 2. Inside of **MyModel.cs**, define your model (and possibly other related models and enums)
     1. Each model class should extend DbEntity (unless it is an exception noted in [NadekoBot Models](#nadekobot-models))
@@ -169,7 +178,7 @@ It's a good idea to give appropriately descriptive names to your migrations. Som
 
 (WIP)
 
-### Changes to Existing Models
+### Modifying an Existing Model
 
 1. 
 2. 
