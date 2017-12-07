@@ -24,7 +24,7 @@ TBD
 
 ### DbContext
 
-The main `DbContext` for NadekoBot is **NadekoContext.cs** which includes a Factory class and the `NadekoContext` class. 
+The main `DbContext` for NadekoBot is the `NadekoContext` class, defined in **NadekoContext.cs** along with a `DbContextFactory` class.
 
 The `NadekoContext` class includes several `DbSet` properties, but only 22 (out of 65) of the sqlite database tables *appear* to be represented here. See [Models](#models) for an explanation.
 
