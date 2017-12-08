@@ -101,9 +101,9 @@ When you create a migration, two files are generated:
 
 ### NadekoBot DbContext
 
-The main `DbContext` for NadekoBot is the `NadekoContext` class, defined in **NadekoContext.cs** along with a `DbContextFactory` class.
+The main `DbContext` for NadekoBot is the `NadekoContext` class, defined in **NadekoContext.cs** along with a `DbContextFactory` class. This is where you will put any database configurations using the [Fluent API](http://www.learnentityframeworkcore.com/configuration/fluent-api/) and where you'll define most top-level models as a DbSet.
 
-The `NadekoContext` class includes several `DbSet` properties, but only 22 (out of 65) of the sqlite database tables *appear* to be represented here. See [NadekoBot Models](#nadekobot-models) for an explanation.
+The `NadekoContext` class includes several `DbSet` properties, but only 22 (out of 67) of the sqlite database tables (models) are directly represented here, as many of the model files define several related models. See [NadekoBot Models](#nadekobot-models) for more on this.
 
 ### NadekoBot Models
 
@@ -141,17 +141,21 @@ Some exceptions to the DbEntity extension include:
     - ExcludedItemType
 - Chained Extensions
     - GuildRepeater (extends Repeater which extends DbEntity)
-- Relationships(?)
-    - ClubApplicants (in relationship with ClubInfo:DbEntity)
-    - ClubBans (in relationship with ClubInfo:DbEntity)
+- Join Tables (Many-to-Many Relationships)
+    - ClubApplicants (joins together clubs and applicants)
+    - ClubBans (joins together clubs and bans)
 
 When writing a new model, or changing an existing one, it is important to remember that
 
 1. Some models may be defined inside a file of a different name
-2. All models should extend the `DbEntity` class unless you don't need `Id` and `DateAdded` fields
+2. All models should extend the `DbEntity` class unless they fit one of the cases listed above
 3. Pay attention to your changes! Whatever changes you make should have a common purpose, so that your next Migration can be appropriately named.
 
 ### NadekoBot Migrations
+
+Adding new migrations updates the **NadekoBotSqliteContextModelSnapshot.cs** file, which is used to set up and update your database whenever you run the bot.
+
+You can see a list of which migrations have been added by browsing the `_EFMigrationsHistory` table of the database.
 
 It's a good idea to give appropriately descriptive names to your migrations. Some examples include:
 
@@ -165,42 +169,82 @@ It's a good idea to give appropriately descriptive names to your migrations. Som
 
 ## Workflow
 
+Note that the `dotnet ef` commands will only work inside of the NadekoBot.Core project directory, so make sure to change into that directory before running these commands.
+
 ### Creating a New Model
 1. Create a new file, **MyModel.cs** in `NadekoBot.Core/Services/Database/Models`
 2. Inside of **MyModel.cs**, define your model (and possibly other related models and enums)
     1. Each model class should extend DbEntity (unless it is an exception noted in [NadekoBot Models](#nadekobot-models))
     2. Each model class should declare its columns as fields
-    3. If the model should be related to a collection of another model, add a field of type Collection<OtherModel> (where Collection is a List, HashSet, etc)
-4. If you have any constraints for a field, add an [ConstraintAttribute(ConstraintValue)] above the field declaration
-3. Create a new migration called Create_MyModel: `dotnet ef migrations add Create_MyModel`
-    1. Review the newly added **Create_MyModel.cs** and **Create_MyModel.Designer.cs** files to ensure this migration will do what you expect
-4. Update your local database `dotnet ef database update`
-
-(WIP)
+    3. If the model should be related to a collection of another model, see [EF Core Relationships](http://www.learnentityframeworkcore.com/relationships) for guidance
+    4. If you have any constraints for a field, you can add an attribute from [EF Core Data Annotation Attributes](http://www.learnentityframeworkcore.com/configuration/data-annotation-attributes)
+3. Inside of **NadekoContext.cs** add a new `#region ... #endregion` to `OnModelCreating()` and add any additional configurations you may need, such as unique indexing or the [Many-to-Many workaround](http://www.learnentityframeworkcore.com/configuration/many-to-many-relationship-configuration). See [Fluent API](http://www.learnentityframeworkcore.com/configuration/fluent-api) for a list of what's available.
+4. Create a new migration called `Create_MyModel`, following the steps in [Creating a Migration](#creating-a-migration)
+5. [Update your database](#updating-the-database)
 
 ### Modifying an Existing Model
 
-1. 
-2. 
-3. 
+1. Make your changes, such as a new [Relationship](http://www.learnentityframeworkcore.com/relationships) or [Configuration](http://www.learnentityframeworkcore.com/configuration)
+2. [Create a new migration](#creating-a-migration) called something like `Modify_ModelName_Many2Many` or `Limit_ModelName_Property_Value`
+3. [Update your database](#updating-the-database)
 
-(WIP)
+### Creating a Migration
 
-### Reverting a Migration
+Once you have made a series of related changes to some models, or create some new models, you are ready to create a migration.
+
+1. Create a new migration `dotnet ef migrations add MyNewMigration`
+2. Review the newly added **MyNewMigration.cs** and **MyNewMigration.Designer.cs** files to ensure this migration will do what you expect
+3. If it doesn't look right, you can undo the most recent migration with `dotnet ef migrations remove`
+4. When your migration looks good, you're ready to [update the database](#updating-the-database)
+
+### Updating the Database
+
+Adding a migration does not change the database until you run `dotnet ef database update` OR start up the bot (which uses the snapshot file to update the bot database).  It's a good idea to test your migrations on a debug database before starting up the bot.
+
+#### Using the EF CLI on NadekoBot.Core
+
+The EF CLI command `dotnet ef database update` uses the NadekoBot.Core project for building migrations and updating the database. This command will try to update `NadekoBot.Core/bin/Debug/data/NadekoBot.db` which may not exist until you create one yourself (or copy one from `src/NadekoBot`).
+
+#### Updating the Debug Database
+
+After you have successfully added your migrations and updated the NadekoBot.Core debug database without issue, you can try running NadekoBot in Debug mode to test your new features without messing up your Release database.
+
+To debug using data copied from the Release database, do
+
+```
+# Assuming you are in LinBot/src/NadekoBot
+# Copy the database file from Release into Debug
+cp bin/Release/netcoreapp2.0/data/NadekoBot.db bin/Debug/netcoreapp2.0/data
+# Run the bot in Debug mode
+dotnet run -C Debug
+```
+
+#### Updating the Release Database
+
+When ready to use the new (and tested) migrations, simply run the bot in Release mode `dotnet run -C Release`
+
+### Reverting an Applied Migration
+
+#### Using the EF CLI on NadekoBot.Core
 
 You can downgrade the database to a specific Migration from its past. Specify which Migration you want to work off of, and the EF CLI will call the `Down()` function of each Migration that followed your target Migration.
 
-For example, suppose the following is our migration history:
-- Create_Temporary (Last, default)
-- Create_Mistake
-- Limit_Table_Field_Length
-- Delete_Table_Field
-- Create_Initial (First)
+For example, suppose the following is our migration history (as you can view with `dotnet ef migrations list`):
+
 - 0 (revert all migrations)
+- Create_Initial (First)
+- Delete_Table_Field
+- Limit_Table_Field_Length
+- Create_Mistake
+- Create_Temporary (Last, default)
 
 Running `dotnet ef database update Limit_Table_Field_Length` will do the following:
 
 1. Call Create_Temporary.Down()
 2. Call Create_Mistake.Down()
 
-This should revert the database to the structure it had before `Create_Mistake.Up()` was ever called (but this may not revert all data, just the structure).
+This should revert the database to the structure it had before `Create_Mistake.Up()` was ever called (but this may not revert all data, just the structures).
+
+#### Reverting the Debug or Release Database
+
+WIP
