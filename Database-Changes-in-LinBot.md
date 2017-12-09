@@ -189,8 +189,8 @@ Note that the `dotnet ef` commands will only work inside of the NadekoBot.Core p
 1. Create a new file, **MyModel.cs** in `NadekoBot.Core/Services/Database/Models`
 2. Inside of **MyModel.cs**, define your model (and possibly other related models and enums)
     1. Each model class should extend DbEntity (unless it is an exception noted in [NadekoBot Models](#nadekobot-models))
-    2. Each model class should declare its columns as fields
-    3. If the model should be related to a collection of another model, see [EF Core Relationships](http://www.learnentityframeworkcore.com/relationships) for guidance
+    2. Each model class should declare its columns as fields, and each field should have a Getter and Setter
+    3. If the model should be related to another model, see [EF Core Relationships](http://www.learnentityframeworkcore.com/relationships) for guidance
     4. If you have any constraints for a field, you can add an attribute from [EF Core Data Annotation Attributes](http://www.learnentityframeworkcore.com/configuration/data-annotation-attributes)
 3. Inside of **NadekoContext.cs** add a new `#region ... #endregion` to `OnModelCreating()` and add any additional configurations you may need, such as unique indexing or the [Many-to-Many workaround](http://www.learnentityframeworkcore.com/configuration/many-to-many-relationship-configuration). See [Fluent API](http://www.learnentityframeworkcore.com/configuration/fluent-api) for a list of what's available.
 4. Create a new migration called `Create_MyModel`, following the steps in [Creating a Migration](#creating-a-migration)
