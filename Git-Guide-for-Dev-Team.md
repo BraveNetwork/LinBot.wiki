@@ -180,7 +180,8 @@ The process for updating is as follows:
 8. On GitHub, create a pull request for pulling `my-branch` into `develop`. A reviewer will approve it, complete the pull request, and pull into the `master` branch when ready.
 9. Once the `master` branch has pulled the updates, login to your bot-hosting server (like VPS) and stop the bot.
 10. On the bot-hosting server, pull the `master` branch `git pull origin master`
-11. Restart the bot. 
+11. For your sanity, before starting the bot, be sure to download a copy of the database at `LinBot/src/NadekoBot/bin/Release/netcoreapp2.0/data/NadekoBot.db`
+12. Restart the bot. This will also update the database to the latest migration.
 
 ### Attempt to Merge
 
