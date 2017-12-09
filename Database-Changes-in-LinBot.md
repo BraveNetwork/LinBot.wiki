@@ -13,7 +13,9 @@
 - [Workflow](#workflow) general process of working with EFC Code-First in NadekoBot
     - [Creating a New Model](#creating-a-new-model)
     - [Modifying an Existing Model](#modifying-an-existing-model)
-    - [Reverting a Migration](#reverting-a-migration)
+    - [Creating a Migration](#creating-a-migration)
+    - [Updating a Database](#updating-a-database)
+    - [Reverting an Applied Migration](#reverting-an-applied-migration)
 - [CLI Reference](http://www.learnentityframeworkcore.com/migrations/commands/cli-commands) list of EFC commands for use in a terminal/command-prompt
 
 ## Learn EntityFrameworkCore
@@ -260,3 +262,5 @@ This should revert the database to the structure it had before `Create_Mistake.U
 #### Revert the src/NadekoBot Databases
 
 In order to revert the runtime databases, you will also need to remove (which also deletes) all the migrations you want reverted. Running the bot will revert the database to the latest remaining migration.
+
+At this time, there appears to be only one way to remove migrations, one-by-one, with `dotnet ef migrations remove`
