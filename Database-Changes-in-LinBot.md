@@ -89,6 +89,8 @@ Some reasons why you wouldn't want to store the full names (as strings) in the d
 
 Think of *migrations* as the database equivalent of *git commits*.  You make some changes to a database model (or group of database models), and you want to ensure that whoever else is using the model(s) receives your changes without destroying their existing data. Migrations can be applied and reverted, just like git commits, but in order for them to be useful, **you must be aware of what changes your migration will be committing.**
 
+However, migrations aren't exactly like git commits, in the sense that they are unaware of git branches.  When you apply migrations to your database and then switch branches, the database will retain the applied migrations but will be unable to revert them if the migration doesn't exist yet in the new branch.
+
 When you create a migration, two files are generated:
 
 - TIMESTAMP_MyMigration.cs
@@ -205,29 +207,27 @@ Adding a migration does not change the database until you run `dotnet ef databas
 
 The EF CLI command `dotnet ef database update` uses the NadekoBot.Core project for building migrations and updating the database. This command will try to update `NadekoBot.Core/bin/Debug/data/NadekoBot.db` which may not exist until you create one yourself (or copy one from `src/NadekoBot`).
 
-#### Updating the Debug Database
+To update the src/NadekoBot Debug database, use the `-s` flag to specify the startup project:
 
-After you have successfully added your migrations and updated the NadekoBot.Core debug database without issue, you can try running NadekoBot in Debug mode to test your new features without messing up your Release database.
+```
+dotnet ef database update -s ../src/NadekoBot/NadekoBot.csproj
+```
 
-To debug using data copied from the Release database, do
+#### Updating by Running the Bot
+
+The NadekoBot project has a database-initializer, which will automatically update the database at runtime.
 
 ```
 # Assuming you are in LinBot/src/NadekoBot
-# Copy the database file from Release into Debug
-cp bin/Release/netcoreapp2.0/data/NadekoBot.db bin/Debug/netcoreapp2.0/data
 # Run the bot in Debug mode
 dotnet run -C Debug
+# Run the bot in Release mode
+dotnet run -C Release
 ```
-
-#### Updating the Release Database
-
-When ready to use the new (and tested) migrations, simply run the bot in Release mode `dotnet run -C Release`
 
 ### Reverting an Applied Migration
 
-#### Using the EF CLI on NadekoBot.Core
-
-You can downgrade the database to a specific Migration from its past. Specify which Migration you want to work off of, and the EF CLI will call the `Down()` function of each Migration that followed your target Migration.
+You can downgrade the database to a specific Migration from its past, **as long as the migration exists on your current branch**. Specify which Migration you want to work off of, and the EF CLI will call the `Down()` function of each Migration that followed your target Migration.
 
 For example, suppose the following is our migration history (as you can view with `dotnet ef migrations list`):
 
@@ -245,6 +245,6 @@ Running `dotnet ef database update Limit_Table_Field_Length` will do the followi
 
 This should revert the database to the structure it had before `Create_Mistake.Up()` was ever called (but this may not revert all data, just the structures).
 
-#### Reverting the Debug or Release Database
+#### Revert the src/NadekoBot Databases
 
-WIP
+In order to revert the runtime databases, you will also need to remove (which also deletes) all the migrations you want reverted. Running the bot will revert the database to the latest remaining migration.
