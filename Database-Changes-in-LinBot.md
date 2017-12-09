@@ -24,13 +24,25 @@ See [Database Tutorial](Database-Tutorial) for a link to the tutorial, and some 
 
 ## Code-First Approach
 
+The code-first approach to application databases means that you first define all your tables as model classes.  Most fields that you give your model class will be interpreted as a column in your table, with a compatible data type.  Some fields help to determine one model's relationship to another model. 
+
+Oftentimes, there is are syntax conventions to be aware of, such as a field named `Id` representing a primary key. See the [EF Core Conventions](http://www.learnentityframeworkcore.com/conventions) for more.
+
+Once your models have been defined, along with any relationships, you can create what is called a migration.  The migration is a generated file that translates your model classes into database structures. When a migration is applied, your database will be structured according to your migration (and models).
+
+This approach allows you to immediately see how your data will be used in the application, and allow you to keep your database structure synchronized with your code.
+
 ### DbContext
 
-(WIP)
+The database context is an object that handles the connection to the database, such as which engine to use and where to store the database. It also has some customization methods for fine-tuning how your models should relate to your tables.
+
+[More on DbContext](http://www.learnentityframeworkcore.com/dbcontext)
 
 ### Models
 
-(WIP)
+Models are classes that define properties.  Models represent your tables, and the model fields represent table properties (or columns).
+
+[More on Models](http://www.learnentityframeworkcore.com/model)
 
 ### Enums
 
