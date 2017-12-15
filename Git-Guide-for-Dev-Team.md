@@ -178,19 +178,19 @@ The process for updating is as follows:
 6. If proceeding with the merge, add and commit your fixes for the conflicts if any exist. Don't forget to try running a test bot to ensure that it works as expected.
 7. Assuming no one else has modified your current branch since we began the merge, push your branch `git push origin my-branch`
 8. On GitHub, create a pull request for pulling `my-branch` into `develop`. A reviewer will approve it, complete the pull request, and pull into the `master` branch when ready.
-9. Once the `master` branch has pulled the updates, login to your bot-hosting server (like VPS) and stop the bot.
 
 ### On the Bot Hosting Server
 
-1. If this is the first time, you will need to [Clone the LinBot Repo](#clone-the-linbot-repo)
+1. After the origin:master branch has been updated, login to your bot-hosting server (like VPS) and stop the bot.
+2. If this is the first time you will be updating the bot via git, you will need to [Clone the LinBot Repo](#clone-the-linbot-repo)
     1. After cloning, you should copy over your **credentials.json** and **NadekoBot.db**
         1. `cp old/path/to/credentials.json LinBot/src/NadekoBot/credentials.json`
         2. `cp old/path/to/NadekoBot.db LinBot/src/NadekoBot/bin/Release/netcoreapp2.0/data/NadekoBot.db`
     2. `cd LinBot`
-2. Make sure you are on the master branch, and pull the latest changes
+3. Make sure you are on the master branch, and pull the latest changes
     1. `git checkout master`
     2. `git pull origin master`
-3. Restart the bot. This will also update the database to the latest migration.
+4. Restart the bot. This will also update the database to the latest migration.
     1. `dotnet restore`
     2. `cd src/NadekoBot`
     3. `dotnet run -c Release`
