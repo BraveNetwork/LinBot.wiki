@@ -181,7 +181,7 @@ The process for updating is as follows:
 
 ### On the Bot Hosting Server
 
-1. After the origin:master branch has been updated, login to your bot-hosting server (like VPS) and stop the bot.
+1. After the **origin:master** branch has been updated, login to your bot-hosting server (like VPS) and stop the bot.
 2. If this is the first time you will be updating the bot via git, you will need to [Clone the LinBot Repo](#clone-the-linbot-repo)
     1. After cloning, you should copy over your **credentials.json** and **NadekoBot.db**
         1. `cp old/path/to/credentials.json LinBot/src/NadekoBot/credentials.json`
@@ -190,7 +190,8 @@ The process for updating is as follows:
 3. Make sure you are on the master branch, and pull the latest changes
     1. `git checkout master`
     2. `git pull origin master`
-4. Restart the bot. This will also update the database to the latest migration.
+4. Be sure to check what changes were made to **credentials_example.json** and edit your **credentials.json** accordingly
+5. Restart the bot. This will also update the database to the latest migration.
     1. `dotnet restore`
     2. `cd src/NadekoBot`
     3. `dotnet run -c Release`
