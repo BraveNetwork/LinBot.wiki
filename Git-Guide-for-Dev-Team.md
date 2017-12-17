@@ -27,7 +27,7 @@ If you are not yet familiar with `git`, please take 15 minutes to try out this s
            - Navigate to `Control Panel\System and Security\System` > `Advanced System Settings` > `Environment Variables`
            - Add a `New` variable named `MSBuildSDKsPath`
            - Set the variable value to `C:\Program Files\dotnet\sdk\1.1.4-servicing-005176\Sdks` or whatever your path may be
-
+- Whatever else is needed according to the [NadekoBot Docs](http://nadekobot.readthedocs.io/en/latest/guides/From%20Source/)
 ## Initial Project Set-Up
 
 Follow these steps to create a new project based on NadekoBot. 
