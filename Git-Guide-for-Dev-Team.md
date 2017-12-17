@@ -22,7 +22,7 @@ If you are not yet familiar with `git`, please take 15 minutes to try out this s
         - (optional) [Git Lens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) for file comparisons and inline blame history (who did what in a file)
         - (optional) [Git History](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory) for a visual log of all branches and commits
         - [Powershell](https://marketplace.visualstudio.com/items?itemName=ms-vscode.PowerShell)
-    - Make sure you have installed the [.NET Core version](https://github.com/dotnet/cli/releases) that matches your current `global.json` version. You may need to create an environment variable `MSBuildSDKsPath` and set it to the appropriate path.
+    - Make sure you have installed the [.NET Core version](https://github.com/dotnet/core/tree/master/release-notes/download-archives) that matches your current `global.json` version. You may need to create an environment variable `MSBuildSDKsPath` and set it to the appropriate path.
        - On Windows:
            - Navigate to `Control Panel\System and Security\System` > `Advanced System Settings` > `Environment Variables`
            - Add a `New` variable named `MSBuildSDKsPath`
