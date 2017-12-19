@@ -74,7 +74,7 @@ Every module must first use `Discord.Commands` and have a service file that impl
 Your submodule (or command group) is where you will define one or more related commands as Tasks (see [Public Tasks](#2-public-tasks)) and call on whichever service files provide the helper methods needed to complete these tasks.
 
 1. Inside your desired module directory (`NadekoBot.Core/Modules/{SomeModule}`), create a new file `MyNewFeatureCommands.cs`
-    1. It should be in the namespace `NadekoBot.Modules.Example`, inside of the `{SomeModule}` partial class, extend `NadekoSubmodule`, and have a using statement for `System.Threading.Tasks`, `Discord`, `Discord.Commands` and `NadekoBot.Common.Attributes`
+    1. It should be in the namespace `NadekoBot.Modules.{SomeModule}`, inside of the `{SomeModule}` partial class, extend `NadekoSubmodule`, and have a using statement for `System.Threading.Tasks`, `Discord`, `Discord.Commands` and `NadekoBot.Common.Attributes`
     2. If `{SomeModule}.cs` is not a partial class, make it one.
     3. You should also add the `[Group]` attribute above the `MyNewFeatureCommands` class to mark it as a command group.
     3. If you will be calling on commands for other modules, or for accessing the database through the current module's services, you should add the relevant `{SomeModule}Service.cs` files as private readonly variables and also include the using statement for `NadekoBot.Modules.{SomeModule}.Services`
