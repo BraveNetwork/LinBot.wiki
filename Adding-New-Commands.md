@@ -186,7 +186,21 @@ To avoid hard-coding response text in your C# classes, add any phrases you might
 - `"mynewfeature_"` helps you keep track of what command group your response is for
 - `"success"` and `"emptystring"` are examples of different response keywords to help you remember the context of the response
 - `"example_mynewfeature_success"` is a response key that is used in functions such as `GetText(key, arg0, arg1)` and `ReplyConfirmLocalized(key, arg0)`
-- `{0}`, `{1}`, `{2}`, etc. are [C# String.Format arguments](https://msdn.microsoft.com/en-us/library/system.string.format(v=vs.110).aspx#Format1_Example) which correspond to the variables you included with the response key.
+- `{0}`, `{1}`, `{2}`, etc. are [C# String.Format arguments](https://msdn.microsoft.com/en-us/library/system.string.format(v=vs.110).aspx#Format1_Example) which correspond to the variables you included with the response key. It is important that your argument count matches the number of arguments provided in the `GetText` methods, otherwise you will receive a formatting error when using your commands.
+
+NOTE: While the response key includes the module, you should not include it when calling the `GetText` or `Reply{Confirm|Error}Localized` commands from inside your module:
+
+```csharp
+namespace NadekoBot.Modules.Example { // Inside the Example Module
+    public partial class Example {
+        // ...
+        private string SomeHelperMethod() {
+            // Don't include "example_" here, even though the ResponseString.json uses "example_mynewfeature_success"
+            return GetText("mynewfeature_success", arg0, arg1);
+        }
+    }
+}
+```
 
 
 ## 5. Database Models
