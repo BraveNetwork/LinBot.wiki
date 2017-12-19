@@ -6,12 +6,12 @@ Most of the sample code can be pulled and run from the [LinBot/example branch](h
 
 - [Recommendations](#recommendations)
 - [Overview](#overview)
-- [Modules and Services](#modules-and-services)
-- [Public Tasks](#public-tasks)
-- [Command Strings](#command-strings)
-- [Response Strings](#response-strings)
-- [Database Models](#database-models)
-- [Database Queries](#database-queries)
+- [Modules and Services](#1-modules-and-services)
+- [Public Tasks](#2-public-tasks)
+- [Command Strings](#3-command-strings)
+- [Response Strings](#4-response-strings)
+- [Database Models](#5-database-models)
+- [Database Queries](#6-database-queries)
 
 ## Recommendations
 
@@ -71,7 +71,7 @@ Every module must first use `Discord.Commands` and have a service file that impl
 
 ### Modifying an existing module
 
-Your submodule (or command group) is where you will define one or more related commands as Tasks (see [Public Tasks](#public-tasks)) and call on whichever service files provide the helper methods needed to complete these tasks.
+Your submodule (or command group) is where you will define one or more related commands as Tasks (see [Public Tasks](#2-public-tasks)) and call on whichever service files provide the helper methods needed to complete these tasks.
 
 1. Inside your desired module directory (`NadekoBot.Core/Modules/{SomeModule}`), create a new file `MyNewFeatureCommands.cs`
     1. It should be in the namespace `NadekoBot.Modules.Example`, inside of the `{SomeModule}` partial class, extend `NadekoSubmodule`, and have a using statement for `System.Threading.Tasks`, `Discord`, `Discord.Commands` and `NadekoBot.Common.Attributes`
