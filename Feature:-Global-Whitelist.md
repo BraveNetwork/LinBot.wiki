@@ -1,6 +1,6 @@
 # About this Feature
 
-Global Whitelist is a set of commands for **unblocking** specific commands/modules that have been globally disabled, but only for specific groups of users, channels, and servers.
+Global Whitelist is a set of commands for **unblocking** specific commands/modules that have been globally disabled, but only for specific groups of users, channels, and servers. Unblocking a command or module will still respect local permissions.
 
 ## Intended Usage
 
@@ -16,13 +16,14 @@ Some utility commands exist to help you manage your whitelists:
   - Create a new whitelist
   - Rename a whitelist
   - Delete a whitelist
+  - Add or remove a user, channel, or server to a whitelist
   - List names for all whitelists
   - List all members (users, channels, and servers) for a whitelist
 - Permissions Module: GlobalUnblock Group
-  - Unblock a command for a whitelist
-  - Unblock a module for a whitelist
-  - Remove a command from a whitelist
-  - Remove a module from a whitelist
+  - Add (unblock) or remove a command for a whitelist
+  - Add (unblock) or remove a module for a whitelist
+  - Remove a command from all whitelists
+  - Remove a module from all whitelists
   - Clear all unblocked commands and modules from a whitelist
   - List all unblocked commands and modules
   - List all unblocked commands and modules for a whitelist
