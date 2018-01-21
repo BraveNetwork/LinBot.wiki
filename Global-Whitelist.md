@@ -17,6 +17,7 @@ Some utility commands exist to help you manage your whitelists:
   - Rename a whitelist
   - Delete a whitelist
   - Add or remove a user, channel, or server to a whitelist
+  - Clear all members from a whitelist
   - List names for all whitelists
   - List all members (users, channels, and servers) for a whitelist
 - Permissions Module: **GlobalUnblock** Group
@@ -25,7 +26,7 @@ Some utility commands exist to help you manage your whitelists:
   - Remove a command from all whitelists
   - Remove a module from all whitelists
   - Clear all unblocked commands and modules from a whitelist
-  - List all unblocked commands and modules
+  - List all unblocked commands and modules, along with how many whitelists have access
   - List all unblocked commands and modules for a whitelist
 - Permissions Module: **ResetPermissions** Group
   - Clear all unblocked commands and modules from all whitelists
