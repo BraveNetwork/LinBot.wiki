@@ -42,7 +42,8 @@ For your convenience, the following commands also exist:
   - List all whitelists for which a given command or module is unblocked
   - List all whitelists through which a given command or module is unblocked for a given member
   - Check if a specific user, channel, or server is a member of a given whitelist
-  - Get a list of all members AND all unblocked commands/modules for a given whitelist
+  - List all members AND all unblocked commands/modules for a given whitelist
 - Permissions Module: **GlobalUnblock** Group
   - Unblock commands/modules in bulk for a whitelist
   - Check if a given command or module is unblocked for a given member
+  - List all unblocked commands/modules for a given user, channel, or server
