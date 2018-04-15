@@ -1,6 +1,6 @@
 This document is based on [NadekoBot v2.9.0](https://github.com/Kwoth/NadekoBot/releases/tag/2.9.0)
 
-Most of the sample code can be pulled and run from the [LinBot/example branch](https://github.com/NetworkFrontier/LinBot/tree/example). Just don't forget to update the credentials file!
+Most of the sample code can be pulled and run from the [LinBot/example branch](https://github.com/BraveNetwork/LinBot/tree/example). Just don't forget to update the credentials file!
 
 ## Table of Content
 
@@ -62,11 +62,11 @@ Every module must first use `Discord.Commands` and have a service file that impl
 2. Inside of the `NadekoBot.Core/Modules/Example` directory, add a new folder named `Services` and add a new file named `ExampleServices.cs`. 
     1. It should be in the namespace `NadekoBot.Modules.Example.Services`, have a `using NadekoBot.Core.Services;` statement, and implement `INService`
     2. If you will be accessing the database for anything, you should declare a `DbService` private readonly variable and initialize it from a passed argument in the constructor. The `DbService` will be used to create `UnitOfWork` instances for making LINQ database queries, so you will need to add `using` statements for `System.Linq` and `System.Core.Services.Database.Models`
-    3. See [LinBot's Example/Services/ExampleService.cs](https://github.com/NetworkFrontier/LinBot/blob/example/NadekoBot.Core/Modules/Example/Services/ExampleService.cs) for sample code
+    3. See [LinBot's Example/Services/ExampleService.cs](https://github.com/BraveNetwork/LinBot/blob/example/NadekoBot.Core/Modules/Example/Services/ExampleService.cs) for sample code
 3. Add a new file to `NadekoBot.Core/Modules/Example` named `Example.cs`
     1. It should be in the namespace `NadekoBot.Modules.Example`, hava a `using Discord.Commands;` statement, and `extend NadekoTopLevelModule<ExampleService>`
     2. If you plan on having multiple submodules (or command groups), make `Example.cs` a `partial class`
-    3. See [LinBot's Example/Example.cs](https://github.com/NetworkFrontier/LinBot/blob/example/NadekoBot.Core/Modules/Example/Example.cs) for sample code
+    3. See [LinBot's Example/Example.cs](https://github.com/BraveNetwork/LinBot/blob/example/NadekoBot.Core/Modules/Example/Example.cs) for sample code
 4. Continue on to [Modifying an existing module](#modifying-an-existing-module) for setting up your submodule (command group).
 
 ### Modifying an existing module
@@ -78,7 +78,7 @@ Your submodule (or command group) is where you will define one or more related c
     2. If `{SomeModule}.cs` is not a partial class, make it one.
     3. You should also add the `[Group]` attribute above the `MyNewFeatureCommands` class to mark it as a command group.
     3. If you will be calling on commands for other modules, or for accessing the database through the current module's services, you should add the relevant `{SomeModule}Service.cs` files as private readonly variables and also include the using statement for `NadekoBot.Modules.{SomeModule}.Services`
-2. See [LinBot's Example/MyNewFeatureCommands.cs](https://github.com/NetworkFrontier/LinBot/blob/example/NadekoBot.Core/Modules/Example/MyNewFeatureCommands.cs) for sample code
+2. See [LinBot's Example/MyNewFeatureCommands.cs](https://github.com/BraveNetwork/LinBot/blob/example/NadekoBot.Core/Modules/Example/MyNewFeatureCommands.cs) for sample code
 
 ## 2. Public Tasks
 
@@ -207,7 +207,7 @@ namespace NadekoBot.Modules.Example { // Inside the Example Module
 
 *TODO: Go into more depth with sample code*
 
-For now, check out [Database Changes in LinBot](https://github.com/NetworkFrontier/LinBot/wiki/Database-Changes-in-LinBot) to get acquainted with NadekoBot's database design.
+For now, check out [Database Changes in LinBot](https://github.com/BraveNetwork/LinBot/wiki/Database-Changes-in-LinBot) to get acquainted with NadekoBot's database design.
 
 Skip this if you don't need to make new models, or if you don't need the database.
 
