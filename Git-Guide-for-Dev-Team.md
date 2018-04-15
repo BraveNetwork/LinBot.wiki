@@ -108,7 +108,7 @@ git push origin master
 
 ### Set Up Develop Branch
 
-The master branch will be the only branch that should matter to the live LinBot on AWS. As such, we should only push stable releases to it. For development, we should push our changes to temporary branches and create [Pull Requests on GitHub](https://github.com/NetworkFrontier/LinBot/pulls) to merge the temporary branches with our designated development branch, `develop`
+The master branch will be the only branch that should matter to the live LinBot on AWS. As such, we should only push stable releases to it. For development, we should push our changes to temporary branches and create [Pull Requests on GitHub](https://github.com/BraveNetwork/LinBot/pulls) to merge the temporary branches with our designated development branch, `develop`
 
 19. In GitBash, create a new `develop` branch `git checkout -b develop`
 20. Push the develop branch to GitHub `git push origin develop`
